@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Settings {
+  id              Int     @id
+  siteName        String  @default("Bariko")
+  heroVideoUrl    String  @default("")
+  heroVideoType   String  @default("url") // "url" | "upload"
+  facebookUrl     String  @default("")
+  instagramUrl    String  @default("")
+  tiktokUrl       String  @default("")
+  whatsappNumber  String  @default("")
+  phoneNumber     String  @default("")
+  address         String  @default("")
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  order     Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  name        String
+  description String    @default("")
+  price       Float
+  weightKg    Float     @default(1)
+  media       String    @default("[]") // JSON array of {type: "image"|"video", url}
+  colors      String    @default("[]") // JSON array of {name, hex}
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  inStock     Boolean   @default(true)
+  featured    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  orderItems  OrderItem[]
+}
+
+model Wilaya {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  pricePerKg  Float       @default(50)
+  baladiyas   Baladiya[]
+}
+
+model Baladiya {
+  id          String   @id @default(cuid())
+  name        String
+  pricePerKg  Float?   // override per-baladiya; null = use wilaya price
+  wilayaId    String
+  wilaya      Wilaya   @relation(fields: [wilayaId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  firstName     String
+  lastName      String
+  phone         String
+  wilayaName    String
+  baladiyaName  String
+  address       String      @default("")
+  notes         String      @default("")
+  status        String      @default("pending") // pending | confirmed | deleted
+  totalWeight   Float       @default(0)
+  deliveryFee   Float       @default(0)
+  productsTotal Float       @default(0)
+  totalPrice    Float       @default(0)
+  items         OrderItem[]
+  createdAt     DateTime    @default(now())
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId  String?
+  product    Product? @relation(fields: [productId], references: [id])
+  name       String
+  price      Float
+  weightKg   Float
+  color      String   @default("")
+  quantity   Int      @default(1)
+}
+
+model Admin {
+  id       String @id @default(cuid())
+  username String @unique
+  password String
+}
+
+model Stats {
+  id              Int @id
+  deletedOrders   Int @default(0)
+}
