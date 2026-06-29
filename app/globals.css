@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f3ede2;
+  --cream-deep: #e9ddc8;
+  --paper: #fbf7f0;
+  --walnut: #2b1d12;
+  --walnut-soft: #6b4a30;
+  --terracotta: #7b4a26;
+  --terracotta-deep: #5c3618;
+  --sage: #6e7b5c;
+  --gold: #b88a4a;
+  --line: #ddc9a8;
+  --accent-live: #7b4a26;
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--walnut);
+  font-family: "Cairo", sans-serif;
+}
+
+.font-display {
+  font-family: "Markazi Text", serif;
+  font-weight: 600;
+}
+
+.texture-noise {
+  background-image: radial-gradient(circle at 1px 1px, rgba(46, 33, 24, 0.05) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.divider-rule {
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--line) 15%, var(--line) 85%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease both;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
